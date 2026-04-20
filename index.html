@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open Gate Recipes</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="styles/stylesheet.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Open Gate Recipes home">
+        <img
+          class="brand-logo"
+          src="assets/green-logo.svg"
+          alt=""
+          aria-hidden="true"
+        />
+        <span>Open Gate Recipes</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#recipes">Recipes</a>
+        <a href="#weeknight">Weeknight</a>
+        <a href="#pantry">Pantry</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="recipe-workbench" aria-labelledby="page-title">
+        <div class="intro-panel">
+          <p class="eyebrow">Fresh ideas for hungry people</p>
+          <h1 id="page-title">Find dinner without wandering the internet.</h1>
+          <p>
+            Bright vegetables, sturdy pantry staples, and a few good ideas for
+            the night you actually have.
+          </p>
+
+          <form class="search-bar" role="search">
+            <label for="recipe-search">Search recipes</label>
+            <div class="search-row">
+              <input
+                id="recipe-search"
+                type="search"
+                placeholder="Try tomato, noodles, chicken..."
+                autocomplete="off"
+              />
+              <button type="reset">Clear</button>
+            </div>
+          </form>
+
+          <div class="filter-row" aria-label="Recipe filters">
+            <button class="filter-button active" type="button" data-filter="all">
+              All
+            </button>
+            <button class="filter-button" type="button" data-filter="fast">
+              30 min
+            </button>
+            <button class="filter-button" type="button" data-filter="veg">
+              Veg
+            </button>
+            <button class="filter-button" type="button" data-filter="cozy">
+              Cozy
+            </button>
+          </div>
+        </div>
+
+        <article class="featured-recipe" aria-labelledby="featured-title">
+          <img
+            id="featured-image"
+            src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=80"
+            alt="Colorful market salad with greens, tomatoes, and avocado"
+          />
+          <div class="featured-copy">
+            <p class="eyebrow" id="featured-category">Vegetarian</p>
+            <h2 id="featured-title">Market Garden Salad</h2>
+            <p id="featured-description">
+              Crisp vegetables, toasted seeds, and a lemony herb dressing that
+              makes the whole bowl snap awake.
+            </p>
+            <dl class="recipe-stats">
+              <div>
+                <dt>Time</dt>
+                <dd id="featured-time">22 min</dd>
+              </div>
+              <div>
+                <dt>Serves</dt>
+                <dd id="featured-serves">4</dd>
+              </div>
+              <div>
+                <dt>Effort</dt>
+                <dd id="featured-effort">Easy</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+      </section>
+
+      <section class="recipe-band" id="recipes" aria-labelledby="recipes-title">
+        <div class="section-heading">
+          <p class="eyebrow">Today's short list</p>
+          <h2 id="recipes-title">Pick a recipe</h2>
+        </div>
+
+        <div class="recipe-grid" id="recipe-grid"></div>
+      </section>
+
+      <section
+        class="details-band"
+        id="weeknight"
+        aria-labelledby="details-title"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">Cook from the card</p>
+          <h2 id="details-title">What you'll need</h2>
+        </div>
+
+        <div class="recipe-details">
+          <div>
+            <h3>Ingredients</h3>
+            <ul id="ingredient-list"></ul>
+          </div>
+          <div>
+            <h3>Steps</h3>
+            <ol id="step-list"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="pantry-strip" id="pantry" aria-label="Pantry reminders">
+        <p>Keep on hand: lemons, olive oil, flaky salt, fresh herbs, noodles.</p>
+      </section>
+    </main>
+
+    <script>
+      const recipes = [
+        {
+          title: "Market Garden Salad",
+          category: "Vegetarian",
+          tags: ["all", "fast", "veg"],
+          time: "22 min",
+          serves: "4",
+          effort: "Easy",
+          image:
+            "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=80",
+          alt: "Colorful market salad with greens, tomatoes, and avocado",
+          description:
+            "Crisp vegetables, toasted seeds, and a lemony herb dressing that makes the whole bowl snap awake.",
+          ingredients: [
+            "6 cups mixed greens",
+            "1 avocado, sliced",
+            "1 cup cherry tomatoes",
+            "1 cucumber, shaved",
+            "3 tablespoons toasted seeds",
+            "Lemon, olive oil, salt, and herbs",
+          ],
+          steps: [
+            "Whisk lemon juice, olive oil, chopped herbs, and salt.",
+            "Toss greens, cucumber, tomatoes, and avocado gently.",
+            "Finish with toasted seeds and a final squeeze of lemon.",
+          ],
+        },
+        {
+          title: "Tomato Basil Skillet Gnocchi",
+          category: "Weeknight",
+          tags: ["all", "fast", "cozy"],
+          time: "28 min",
+          serves: "3",
+          effort: "Easy",
+          image:
+            "https://images.unsplash.com/photo-1521389508051-d7ffb5dc8bbf?auto=format&fit=crop&w=1200&q=80",
+          alt: "Tomato gnocchi in a pan with basil and cheese",
+          description:
+            "Pillowy gnocchi simmered in tomato sauce with basil, mozzarella, and a little heat.",
+          ingredients: [
+            "1 pound shelf-stable gnocchi",
+            "2 cups marinara",
+            "1/2 cup torn mozzarella",
+            "1 garlic clove, grated",
+            "Fresh basil",
+            "Red pepper flakes",
+          ],
+          steps: [
+            "Sizzle garlic and pepper flakes in olive oil for 30 seconds.",
+            "Add marinara and gnocchi, then simmer until tender.",
+            "Scatter mozzarella and basil over the top before serving.",
+          ],
+        },
+        {
+          title: "Lime Chicken Rice Bowls",
+          category: "Meal Prep",
+          tags: ["all", "fast"],
+          time: "30 min",
+          serves: "4",
+          effort: "Medium",
+          image:
+            "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=80",
+          alt: "Rice bowl with chicken, vegetables, and lime",
+          description:
+            "Juicy chicken, bright lime rice, crunchy vegetables, and a creamy green sauce.",
+          ingredients: [
+            "1 pound chicken thighs",
+            "3 cups cooked rice",
+            "1 lime, zested and juiced",
+            "1 cup shredded cabbage",
+            "1/2 cup yogurt",
+            "Cilantro and scallions",
+          ],
+          steps: [
+            "Season chicken with salt, cumin, and lime zest.",
+            "Sear chicken until browned and cooked through.",
+            "Build bowls with rice, cabbage, sauce, herbs, and lime.",
+          ],
+        },
+        {
+          title: "Mushroom Miso Noodles",
+          category: "Vegetarian",
+          tags: ["all", "veg", "cozy"],
+          time: "35 min",
+          serves: "2",
+          effort: "Medium",
+          image:
+            "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1200&q=80",
+          alt: "Noodle bowl with mushrooms, broth, herbs, and egg",
+          description:
+            "Savory mushrooms, springy noodles, and a miso broth with real staying power.",
+          ingredients: [
+            "8 ounces ramen noodles",
+            "2 cups sliced mushrooms",
+            "3 tablespoons white miso",
+            "4 cups vegetable broth",
+            "2 soft eggs",
+            "Scallions and sesame oil",
+          ],
+          steps: [
+            "Brown mushrooms deeply in a little oil.",
+            "Stir miso into warm broth, then add noodles.",
+            "Top with mushrooms, eggs, scallions, and sesame oil.",
+          ],
+        },
+      ];
+
+      const grid = document.querySelector("#recipe-grid");
+      const search = document.querySelector("#recipe-search");
+      const filterButtons = document.querySelectorAll(".filter-button");
+      let activeFilter = "all";
+
+      function recipeMatches(recipe) {
+        const query = search.value.trim().toLowerCase();
+        const text = [
+          recipe.title,
+          recipe.category,
+          recipe.description,
+          recipe.ingredients.join(" "),
+        ]
+          .join(" ")
+          .toLowerCase();
+        return recipe.tags.includes(activeFilter) && text.includes(query);
+      }
+
+      function selectRecipe(recipe) {
+        document.querySelector("#featured-image").src = recipe.image;
+        document.querySelector("#featured-image").alt = recipe.alt;
+        document.querySelector("#featured-category").textContent =
+          recipe.category;
+        document.querySelector("#featured-title").textContent = recipe.title;
+        document.querySelector("#featured-description").textContent =
+          recipe.description;
+        document.querySelector("#featured-time").textContent = recipe.time;
+        document.querySelector("#featured-serves").textContent = recipe.serves;
+        document.querySelector("#featured-effort").textContent = recipe.effort;
+
+        document.querySelector("#ingredient-list").innerHTML = recipe.ingredients
+          .map((item) => `<li>${item}</li>`)
+          .join("");
+        document.querySelector("#step-list").innerHTML = recipe.steps
+          .map((step) => `<li>${step}</li>`)
+          .join("");
+
+        document.querySelectorAll(".recipe-card").forEach((card) => {
+          card.classList.toggle("selected", card.dataset.title === recipe.title);
+        });
+      }
+
+      function renderRecipes() {
+        const filtered = recipes.filter(recipeMatches);
+        grid.innerHTML = filtered.length
+          ? filtered
+              .map(
+                (recipe) => `
+                  <button class="recipe-card" type="button" data-title="${recipe.title}">
+                    <img src="${recipe.image}" alt="${recipe.alt}" />
+                    <span class="recipe-card-copy">
+                      <span class="recipe-meta">${recipe.category} - ${recipe.time}</span>
+                      <strong>${recipe.title}</strong>
+                      <span>${recipe.description}</span>
+                    </span>
+                  </button>
+                `
+              )
+              .join("")
+          : `<p class="empty-state">No recipes match that craving yet.</p>`;
+
+        document.querySelectorAll(".recipe-card").forEach((card) => {
+          const recipe = recipes.find((item) => item.title === card.dataset.title);
+          card.addEventListener("click", () => selectRecipe(recipe));
+        });
+
+        selectRecipe(filtered[0] || recipes[0]);
+      }
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          activeFilter = button.dataset.filter;
+          filterButtons.forEach((item) => item.classList.remove("active"));
+          button.classList.add("active");
+          renderRecipes();
+        });
+      });
+
+      search.addEventListener("input", renderRecipes);
+      document.querySelector(".search-bar").addEventListener("reset", () => {
+        window.setTimeout(renderRecipes, 0);
+      });
+
+      renderRecipes();
+    </script>
+  </body>
+</html>
